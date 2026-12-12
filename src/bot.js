@@ -1,6 +1,7 @@
 import { Client, GatewayIntentBits, EmbedBuilder } from "discord.js";
 import { getUserRepo, getUserData } from "./services/githubService.js";
 import { githubTokenStore } from "./store/tokenStore.js";
+import { getBaseUrl } from "./config.js";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -29,7 +30,7 @@ client.on("messageCreate", async (message) => {
   if (message.content === "!login") {
     try {
       if (message.content === "!login") {
-        const loginUrl = `${process.env.BASE_URL}/auth/github`;
+        const loginUrl = `${getBaseUrl()}/auth/github`;
 
         message.reply(
           "🔐 **Login with GitHub**\n" +

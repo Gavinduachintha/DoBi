@@ -3,6 +3,7 @@ import axios from "axios";
 import jwt from "jsonwebtoken";
 
 import { githubTokenStore } from "../store/tokenStore.js";
+import { getBaseUrl } from "../config.js";
 dotenv.config();
 
 export const healthCheck = (req, res) => {
@@ -10,7 +11,10 @@ export const healthCheck = (req, res) => {
 };
 export const githubLogin = (req, res) => {
   const clientId = process.env.CLIENT_ID;
-  const redirectURI = "http://localhost:3000/auth/github/callback";
+  const redirectURI = new URL(
+    "/auth/github/callback",
+    getBaseUrl(),
+  ).toString();
   const url =
     `https://github.com/login/oauth/authorize` +
     `?client_id=${clientId}` +

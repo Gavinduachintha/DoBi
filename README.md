@@ -63,12 +63,16 @@ Create a `.env` file in the project root:
 ```env
 DISCORD_TOKEN=your_discord_bot_token_here
 GITHUB_API_KEY=your_github_personal_access_token_here
+BASE_URL=http://localhost:3000
 ```
 
 | Variable | Description | Required |
 |---|---|---|
 | `DISCORD_TOKEN` | Discord bot token from the Discord Developer Portal | Yes |
 | `GITHUB_API_KEY` | GitHub Personal Access Token | Yes |
+| `BASE_URL` | Public base URL used for Discord login links and the GitHub OAuth callback; defaults to `http://localhost:3000` for local development | No |
+
+For deployment, set `BASE_URL` to the app's public origin and configure the GitHub OAuth app callback URL as `${BASE_URL}/auth/github/callback`.
 
 ---
 
